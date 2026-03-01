@@ -70,7 +70,7 @@ public class FallingLiquidBlock extends Block {
 
     @Override
     protected BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
-        return state.with(CONTAINS, determineContains((World) world, pos))
+        return state.with(CONTAINS, determineContains(world, pos))
                 .with(HAS_UNDER, hasUnder(world, pos));
     }
 
@@ -80,7 +80,7 @@ public class FallingLiquidBlock extends Block {
         return (blockStateAbove.getBlock() instanceof FountainSpoutBlock || blockStateAbove.getBlock() instanceof FallingLiquidBlock) && blockStateAbove.get(CONTAINS) == state.get(CONTAINS);
     }
 
-    private ContainsBlock determineContains(World world, BlockPos pos) {
+    private ContainsBlock determineContains(WorldAccess world, BlockPos pos) {
         BlockPos posAbove = pos.up();
         if (world.getBlockState(posAbove).contains(CONTAINS)) {
             ContainsBlock containsAbove = world.getBlockState(posAbove).get(CONTAINS);
